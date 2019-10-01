@@ -37,7 +37,9 @@ public String getFoosWithHeaders() {
     return "Get some Foos with Header";
 }
 ```
+
 We can also have multiple path variables;
+
 ```Java
 @RequestMapping(value = "/ex/foos/{fooid}/bar/{barid}", method = GET)
 @ResponseBody
@@ -47,7 +49,7 @@ public String getFoosBySimplePathWithPathVariables
       " from a Foo with id=" + fooid;
 }
 ```
-There a bunch more junk, but lets get to the good stuff! Get, Post, Put, Delete! Woo ya!
+There are a bunch more junk, but lets get to the good stuff! Get, Post, Put, Delete! Woo ya!
 ```Java
 @GetMapping("/{id}")
 public ResponseEntity<?> getBazz(@PathVariable String id){
