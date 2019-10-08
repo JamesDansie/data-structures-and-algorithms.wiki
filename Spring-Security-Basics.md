@@ -44,7 +44,15 @@ public class WebSecurityConfig extends WebSecurityConfigurerAdapter {
     }
 }
 ```
-.antMatchers("/", "/home").permitAll() lets people hit the home page, even if they're not logged in. Also you want to allow everyone (even not logged in users) to go to the log in page.
+`.antMatchers("/", "/home").permitAll()` lets people hit the home page, even if they're not logged in. Also you want to allow everyone (even not logged in users) to go to the log in page.
+
+5. Add a ApplicationUser class (NOT a User class) with id (generated user), username, password.
+6. Make a JpaRepo for the ApplicationUser
+7. Make a post request for making users - make new users, save them to the repo (auto wire it up). Add a passwordEncoder to pass your passwords through (autowire it up).
+8. Make UserDetailsServiceImpl that implements UserDetailsService - to solve the error implement the methods. Have ApplicationUser implement UserDetails. 
+9. Set UserDetails booleans to true. Use intelliJ to implement the methods.
+10. WebSecurityConfig needs UserDetailService autowired.
+11. ...more witchcraft, check the cheat sheet and lab instructions.
 
 ---
 
