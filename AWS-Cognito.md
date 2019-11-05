@@ -44,7 +44,7 @@ This will show the login/logout status. We still need to add the ability to log 
 2. Set an event listener for the button.
 ```Java
 Button signinButton = findViewById(R.id.SOMEBUTTONID);
-signoutButton.setOnlickListener((event) -> {
+signoutButton.setOnClickListener((event) -> {
   //do Stuff with the listener
 
 
@@ -70,7 +70,7 @@ You can log into coginto on the aws portal and see the user pools (user DB).
 2. Set an event listener for the button.
 ```Java
 Button signoutButton = findViewById(R.id.SOMEBUTTONID);
-signoutButton.setOnlickListener((event) -> {
+signoutButton.setOnClickListener((event) -> {
   //do Stuff with the listener
   AWSMobileClient.getInstance().signOut();
 });
