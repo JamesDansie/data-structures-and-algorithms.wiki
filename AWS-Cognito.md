@@ -21,13 +21,13 @@ might need to bump the minSdkVersion to 23 ( also in build.gradle).
 <uses-permission android:name="android.permission.INTERNET"/>
 <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/>
 ```
-5. in main activity onCreate() run the initialization;
+5. in main activity onCreate() run the initialization, make sure the Callback and UserStateDetails point to amazon aws, and not the defaults;
 ```Java
 AWSMobileClient.getInstance().initialize(getApplicationContext(), new Callback<UserStateDetails>() {
 
         @Override
         public void onResult(UserStateDetails userStateDetails) {
-            Log.i("INIT", "onResult: " + userStateDetails.getUserState());
+                Log.i("INIT", "onResult: " + result.getUserState().toString());
         }
 
         @Override
