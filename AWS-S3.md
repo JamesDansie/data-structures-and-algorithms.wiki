@@ -7,6 +7,55 @@ const s3 = new aws.S3({
   secretAccessKey: process.env.aws_secret_access_key
 });
 ```
+Before you can upload a file to S3 you need the uri for that file. This is how the phone picks that file. It can be found from [4]. In particular you'll need;
+```Java
+private static final int READ_REQUEST_CODE = 42;
+...
+/**
+ * Fires an intent to spin up the "file chooser" UI and select an image.
+ */
+public void performFileSearch() {
+
+    // ACTION_OPEN_DOCUMENT is the intent to choose a file via the system's file
+    // browser.
+    Intent intent = new Intent(Intent.ACTION_OPEN_DOCUMENT);
+
+    // Filter to only show results that can be "opened", such as a
+    // file (as opposed to a list of contacts or timezones)
+    intent.addCategory(Intent.CATEGORY_OPENABLE);
+
+    // Filter to show only images, using the image MIME data type.
+    // If one wanted to search for ogg vorbis files, the type would be "audio/ogg".
+    // To search for all documents available via installed storage providers,
+    // it would be "*/*".
+    intent.setType("image/*");
+
+    startActivityForResult(intent, READ_REQUEST_CODE);
+}
+```
+and
+```Java
+@Override
+public void onActivityResult(int requestCode, int resultCode,
+        Intent resultData) {
+
+    // The ACTION_OPEN_DOCUMENT intent was sent with the request code
+    // READ_REQUEST_CODE. If the request code seen here doesn't match, it's the
+    // response to some other intent, and the code below shouldn't run at all.
+
+    if (requestCode == READ_REQUEST_CODE && resultCode == Activity.RESULT_OK) {
+        // The document selected by the user won't be returned in the intent.
+        // Instead, a URI to that document will be contained in the return intent
+        // provided to this method as a parameter.
+        // Pull that URI using resultData.getData().
+        Uri uri = null;
+        if (resultData != null) {
+            uri = resultData.getData();
+            Log.i(TAG, "Uri: " + uri.toString());
+        }
+    }
+}
+```
 For amplify [3];
 1. Enter the command;
 ```Java
@@ -37,3 +86,4 @@ And you're ready to write code! For sample code check [3].
 1.  https://aws.amazon.com/s3/faqs/
 2. https://docs.aws.amazon.com/AmazonS3/latest/dev/Introduction.html
 3. https://aws-amplify.github.io/docs/android/storage
+4. https://developer.android.com/guide/topics/providers/document-provider#client
