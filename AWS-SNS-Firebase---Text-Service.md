@@ -6,7 +6,8 @@ This is the amazon text service. Follow these steps to get started;
  $ cd ./YOUR_PROJECT_FOLDER
  $ amplify add notifications
 ```
-Choose FCM (Firebase Cloud Message). Yes spam your users. They love it. Also add the ServerKey (API key).
+Choose FCM (Firebase Cloud Message). Yes spam your users. They love it. Also add the ServerKey (API key).  
+
 2. Add Dependencies
 ```
 dependencies {
