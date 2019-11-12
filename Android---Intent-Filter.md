@@ -1,7 +1,7 @@
 # Intent Filter
 ### Author: James Dansie
 How to get your app to show up on the "share" list.
-1. Add ```<intent-filter>``` to your dependencies in the activity in dependencies.
+1. Add ```<intent-filter>``` to your AndroidManifest.xml.
 ```Java
 <activity android:name="ReplaceWithTheNameOfYourActivityYouWantToStart">
     <intent-filter>
