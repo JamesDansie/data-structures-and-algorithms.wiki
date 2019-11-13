@@ -1,8 +1,7 @@
 # Android Location
 ### Author: James Dansie
 
-1.
-Add stuff to manifest
+1. Add stuff to manifest
 ```
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     package="com.google.android.gms.location.sample.basiclocationsample" >
