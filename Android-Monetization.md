@@ -6,6 +6,7 @@ There are a number of possible ways to monetize an android app. These are the ge
 3. In App purchases
 4. Ads
 5. E-commerce
+Which comes down to... ads, or your users pay you directly. 
 
 ---
 ## References
